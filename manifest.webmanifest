@@ -1,0 +1,1 @@
+{"name": "내 술장 칵테일", "short_name": "내 술장", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#120a06", "theme_color": "#120a06", "lang": "ko", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}

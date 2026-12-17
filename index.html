@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 술장 칵테일</title>
+<meta name="claude:search" content="A home bar cocktail finder with about 700 cocktail recipes, including Korean soju and makgeolli drinks, with photos or glass illustrations. Tick the bottles, juices and garnishes you have, and it shows the cocktails you can make now and the ones that need just one more ingredient. Warm speakeasy look with a walnut slat wall, glowing amber shelf light, serif titles, photo cards and a recipe sheet with a Korean and English method switch.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#120a06">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="내 술장">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a06;--s1:rgba(30,18,11,.82);--s2:#2a1a10;--line:rgba(255,214,160,.11);--ink:#f6e8d2;--dim:#bba58a;--faint:#83705c;--amber:#f2b65e;--glow:rgba(242,182,94,.45);--amber2:rgba(242,182,94,.14);--miss:#ef8a66;
+--serif:"Cormorant Garamond","Nanum Myeongjo",serif;--kser:"Nanum Myeongjo","Cormorant Garamond",serif;--body:"Noto Sans KR",-apple-system,system-ui,sans-serif;--r:14px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;font-variant-numeric:lining-nums;background:transparent;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom));letter-spacing:-.01em}
+/* walnut slat wall */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+ repeating-linear-gradient(90deg,#4a2c19 0 13px,#3a2214 13px 16px,#1a0e07 16px 18px,#553320 18px 19px);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(60% 34% at 50% 8%,rgba(255,196,120,.38),transparent 70%),
+ linear-gradient(180deg,rgba(18,10,6,.15) 0,rgba(18,10,6,.55) 32%,rgba(14,8,4,.9) 60%,#0e0704 100%);}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+svg{display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right))}
+
+header{padding-top:calc(44px + env(safe-area-inset-top));text-align:center}
+.eyebrow{font:500 12px/1 var(--body);letter-spacing:.32em;color:rgba(246,232,210,.7);margin:0 0 14px;text-transform:uppercase}
+h1{font:800 clamp(32px,9vw,48px)/1.2 var(--kser);letter-spacing:-.02em;margin:0;color:#ffeccd;text-shadow:0 0 18px rgba(255,190,110,.55),0 0 46px rgba(255,170,80,.35)}
+h1 span{color:var(--amber)}
+.shelf{height:2px;margin:30px -20px 0;background:linear-gradient(90deg,transparent,#ffd59a 15%,#fff1d6 50%,#ffd59a 85%,transparent);box-shadow:0 0 14px 2px var(--glow),0 -18px 40px rgba(255,190,110,.18)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -20px;background:linear-gradient(180deg,rgba(255,200,130,.10),transparent 80%)}
+.sum button{background:none;border:0;border-right:1px solid var(--line);padding:18px 8px 16px;text-align:center}
+.sum button:last-child{border-right:0}
+.sum b{display:block;font:600 34px/1 var(--serif);color:var(--ink)}
+.sum span{display:block;font-size:12px;color:var(--dim);margin-top:6px;letter-spacing:.04em}
+.sum .hot b{color:var(--amber);text-shadow:0 0 16px var(--glow)}
+
+.view{display:none;padding-top:14px}.view.on{display:block}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:up .4s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+.field{position:relative;margin-bottom:12px}
+.field svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.field input{width:100%;height:50px;border:1px solid var(--line);background:rgba(20,12,7,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--r);padding:0 16px 0 44px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:rgba(242,182,94,.55);box-shadow:0 0 0 4px rgba(242,182,94,.1)}
+.field input::placeholder{color:var(--faint)}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 22px}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim);min-height:44px;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;width:42px;height:26px;border-radius:99px;background:var(--s2);border:1px solid var(--line);position:relative;margin:0;cursor:pointer;transition:background .2s;flex:none}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s,box-shadow .2s}
+.sw input:checked{background:var(--amber2);border-color:rgba(242,182,94,.4)}
+.sw input:checked::after{transform:translateX(16px);background:var(--amber);box-shadow:0 0 10px var(--glow)}
+.link{background:none;border:0;color:var(--dim);font-size:14px;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+.cat{margin-bottom:28px;padding:18px 16px 16px;border-radius:18px;background:rgba(16,9,5,.72);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cat h2{display:flex;align-items:baseline;justify-content:space-between;font:800 17px/1.2 var(--kser);margin:0 0 14px;letter-spacing:-.01em}
+.cat h2 small{font:500 12px var(--body);color:var(--faint)}
+.cat h2 small.n{color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:rgba(255,220,170,.05);font-size:14.5px;font-weight:500;color:#e6d4bb;transition:background .15s,border-color .15s,color .15s,box-shadow .2s}
+.chip svg{width:14px;height:14px;display:none}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#ffd38a,#e9a548);border-color:#ffd38a;color:#2a1606;font-weight:700;padding-left:12px;box-shadow:0 0 16px rgba(242,182,94,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.chip[aria-pressed=true] svg{display:block}
+.chip em{font-style:normal;font-size:12px;color:var(--amber);font-weight:700}
+.chip[aria-pressed=true] em{color:#2a1606}
+.more{background:none;border:0;color:var(--amber);font-size:14px;font-weight:500;padding:12px 2px 0;min-height:44px}
+
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 0 14px}
+.sec h2{font:800 21px/1.2 var(--kser);letter-spacing:-.02em;margin:0}
+.sec span{font-size:13px;color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-bottom:40px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px 16px}}
+.card{position:relative;display:block;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--s2);aspect-ratio:4/5;text-align:left;box-shadow:0 12px 24px rgba(0,0,0,.45)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(14,7,3,.92));}
+.card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:2;background:linear-gradient(90deg,transparent,#ffd59a,transparent);box-shadow:0 0 12px 2px var(--glow)}
+.card div{position:absolute;left:12px;right:12px;bottom:12px;z-index:1}
+.card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 19px/1.1 var(--serif);color:#fff3e0}
+.card i{display:block;font-style:normal;font-size:12px;color:rgba(255,236,210,.62);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card i.m{color:#ffb592}
+.card b.k{font:800 17px/1.2 var(--kser);letter-spacing:-.02em}
+.card u{display:block;text-decoration:none;font:600 13px/1.2 var(--serif);color:rgba(255,236,210,.6);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card,.hero{container-type:size}
+.hero{overflow:hidden}
+.sp{position:absolute;left:50%;top:50%;width:max(100cqw,100cqh);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--s2) no-repeat;background-size:800% 800%;transition:transform .5s ease}
+@media(hover:hover){.card:hover .sp{transform:translate(-50%,-50%) scale(1.05)}}
+.card svg.art,.hero svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero svg.art{position:static}
+.panel .en{font:600 17px/1.2 var(--serif);color:var(--faint);margin:-4px 0 18px}
+@media(hover:hover){.card:hover img{transform:scale(1.05)}}
+
+.tip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 40px;padding:2px 20px 6px}
+.tip::-webkit-scrollbar{display:none}
+.tip .chip{flex:none;background:rgba(20,12,7,.8)}
+.empty{background:rgba(16,9,5,.72);border:1px solid var(--line);border-radius:18px;padding:22px 20px;color:var(--dim);font-size:15px;margin-bottom:36px}
+.empty b{display:block;color:var(--ink);font:800 17px/1.3 var(--kser);margin-bottom:6px}
+
+nav{position:fixed;left:50%;width:max-content;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(30,17,9,.78);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,214,160,.16);box-shadow:0 10px 30px rgba(0,0,0,.55)}
+nav button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:6px;height:46px;padding:0 13px;border:0;border-radius:99px;background:none;color:var(--dim);font-size:14px;font-weight:500;transition:background .2s,color .2s,box-shadow .2s}
+nav button svg{width:19px;height:19px}
+nav button[aria-current=page]{background:linear-gradient(180deg,#ffd38a,#e9a548);color:#2a1606;font-weight:700;box-shadow:0 0 18px rgba(242,182,94,.5)}
+
+#sheet{position:fixed;inset:0;z-index:10;visibility:hidden;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s,visibility 0s .3s}
+#sheet.on{visibility:visible;opacity:1;transition:opacity .25s}
+#scroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.hero{position:sticky;top:0;height:min(52vh,520px);max-width:720px;margin:0 auto;z-index:0}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.panel{position:relative;z-index:1;max-width:720px;margin:-32px auto 0;background:linear-gradient(180deg,#1e120a,#120a06 220px);border-radius:26px 26px 0 0;padding:14px 22px calc(48px + env(safe-area-inset-bottom));min-height:60vh;transform:translateY(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 -1px 0 rgba(255,214,160,.25),0 -20px 50px rgba(255,180,90,.12)}
+#sheet.on .panel{transform:none}
+.grab{width:38px;height:4px;border-radius:9px;background:rgba(255,214,160,.25);margin:0 auto 20px}
+.close{position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:12;width:42px;height:42px;border-radius:50%;border:0;background:rgba(18,10,6,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:500;color:var(--dim);background:rgba(255,220,170,.07);border-radius:99px;padding:4px 10px}
+.tag.ok{color:var(--amber);background:var(--amber2)}
+.tag.no{color:var(--miss);background:rgba(239,138,102,.12)}
+.panel h1{font:700 clamp(36px,10vw,50px)/1.02 var(--serif);text-shadow:0 0 22px rgba(255,190,110,.35);letter-spacing:0;margin:0 0 26px;color:#ffeccd}
+.h3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.h3 h3{font:800 15px/1 var(--kser);color:var(--dim);margin:0}
+.ings{list-style:none;margin:0 0 34px;padding:0;border-top:1px solid var(--line)}
+.ings li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--glow);justify-self:center}
+.no .dot{background:none;border:1.5px solid var(--miss);box-shadow:none}
+.ings b{display:block;font-size:15.5px;font-weight:500}
+.no b{color:var(--miss)}
+.ings small{display:block;font-size:12.5px;color:var(--faint);margin-top:1px}
+.ings span{font:600 16px/1.2 var(--serif);color:var(--dim);text-align:right;max-width:9.5em}
+.seg{display:inline-flex;background:var(--s2);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;border-radius:99px;height:32px;padding:0 13px;font-size:13px;font-weight:500;color:var(--dim)}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#ffd38a,#e9a548);color:#2a1606;font-weight:700}
+.how{background:rgba(255,220,170,.05);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;font-size:16px;line-height:1.8;margin:0 0 18px;color:#eedfc8}
+.note{color:var(--faint);font-size:12.5px;margin:0}
+#load{color:var(--dim);padding:40px 0}
+.fav{position:fixed;top:calc(14px + env(safe-area-inset-top));right:66px;z-index:12;width:42px;height:42px;border-radius:50%;border:0;background:rgba(18,10,6,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;color:#fff;transition:transform .15s}
+.fav:active{transform:scale(.88)}
+.fav[aria-pressed=true]{color:#ff6b6b;background:rgba(40,12,10,.7);box-shadow:0 0 14px rgba(255,107,107,.35)}
+.fav[aria-pressed=true] path{fill:currentColor}
+.card .h{position:absolute;top:9px;right:9px;z-index:2;width:28px;height:28px;border-radius:50%;background:rgba(18,10,6,.6);display:grid;place-items:center;color:#ff6b6b}
+.card .h svg{width:15px;height:15px}
+.top{display:flex;justify-content:flex-end;gap:8px;margin:0 0 20px;padding-top:calc(12px + env(safe-area-inset-top))}
+.top .seg{background:rgba(20,12,7,.7);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .seg button{height:30px;padding:0 11px;font-size:12.5px}
+html[lang=en] h1,html[lang=en] .cat h2,html[lang=en] .sec h2,html[lang=en] .empty b,html[lang=en] .h3 h3{font-family:var(--serif);letter-spacing:0}
+html[lang=en] .cat h2,html[lang=en] .sec h2{font-size:21px}html[lang=en] .h3 h3{font-size:17px}
+.segs{display:flex;gap:6px}
+.sum b,.card b,.panel h1,.ings span{font-variant-numeric:lining-nums}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top"><div class="seg" role="group" aria-label="Language"><button data-lang="ko">한국어</button><button data-lang="en">EN</button></div><div class="seg" role="group" aria-label="Units"><button data-unit="oz">oz</button><button data-unit="ml">ml</button></div></div>
+  <p class="eyebrow">Home Bar · <span id="cnt">698</span> Cocktails</p>
+  <h1><i data-t="h1a" style="font-style:normal">오늘 밤,</i><br><span data-t="h1b">뭐 만들지?</span></h1>
+  <div class="shelf"></div>
+  <div class="sum">
+    <button data-go="have"><b id="sHave">0</b><span data-t="sHave">내 재료</span></button>
+    <button data-go="make" class="hot"><b id="sMake">0</b><span data-t="sMake">지금 가능</span></button>
+    <button data-go="make"><b id="sNear">0</b><span data-t="sNear">하나만 더</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <p id="load" data-t="load">레시피 불러오는 중…</p>
+  <section class="view" id="v-have">
+    <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qIng" type="search" placeholder="재료 검색 · 진, lime, 토닉" data-tp="qIng" autocomplete="off" aria-label="재료 검색" data-ta="qIngA"></div>
+    <div class="opts">
+      <label class="sw"><input type="checkbox" id="basic" checked><span data-t="basic">얼음·물·설탕·소금은 있음</span></label>
+      <button class="link" id="clear" data-t="clear">모두 해제</button>
+    </div>
+    <div id="cats"></div>
+  </section>
+  <section class="view" id="v-make"><div id="makeOut"></div></section>
+  <section class="view" id="v-fav"><div id="favOut"></div></section>
+  <section class="view" id="v-all">
+    <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="qAll" type="search" placeholder="모히또, 소주, gin… 이름·재료 검색" data-tp="qAll" autocomplete="off" aria-label="칵테일 검색" data-ta="qAllA"></div>
+    <div class="grid" id="allOut"></div>
+  </section>
+</main>
+<nav aria-label="보기" data-ta="navA">
+  <button data-go="have"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 2.5h4v4l1.5 2.2c.6.9 1 2 1 3.1V20a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 20v-8.2c0-1.1.4-2.2 1-3.1L10 6.5z"/><path d="M7.5 13h9"/></svg><span data-t="nHave">재료</span></button>
+  <button data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16l-8 9z"/><path d="M12 13v7.5M8 20.5h8"/></svg><span data-t="nMake">만들기</span></button>
+  <button data-go="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span data-t="nFav">저장</span></button>
+  <button data-go="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-t="nAll">전체</span></button>
+</nav>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="레시피" data-ta="sheetA">
+  <button class="fav" id="fav" aria-pressed="false" data-ta="favA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
+  <button class="close" id="x" aria-label="닫기" data-ta="closeA"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div id="scroll"></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=[["spirit","베이스 술","Spirits"],["korean","한국 술 · 전통주","Korean spirits"],["liqueur","리큐어","Liqueurs"],["wine","와인 · 베르무트 · 맥주","Wine · Vermouth · Beer"],["mixer","주스 · 탄산 · 음료","Juice · Soda · Mixers"],["fruit","과일 · 허브","Fruit · Herbs"],["sweet","시럽 · 단맛","Syrups · Sweet"],["dairy","우유 · 크림 · 달걀","Milk · Cream · Egg"],["etc","비터스 · 향신료 · 기타","Bitters · Spices · Other"]];
+const TX={
+ h1a:["오늘 밤,","Tonight,"],h1b:["뭐 만들지?","what to mix?"],sHave:["내 재료","My bar"],sMake:["지금 가능","Ready"],sNear:["하나만 더","One away"],
+ load:["레시피 불러오는 중…","Loading recipes…"],loadErr:["레시피를 불러오지 못했어요. 새로고침해 주세요.","Couldn't load recipes. Please reload."],
+ qIng:["재료 검색 · 진, lime, 토닉","Search ingredients · gin, lime, tonic"],qIngA:["재료 검색","Search ingredients"],
+ basic:["얼음·물·설탕·소금은 있음","I have ice, water, sugar & salt"],clear:["모두 해제","Clear all"],
+ qAll:["모히또, 소주, gin… 이름·재료 검색","Mojito, soju, gin… name or ingredient"],qAllA:["칵테일 검색","Search cocktails"],
+ navA:["보기","View"],nHave:["재료","Bar"],nMake:["만들기","Make"],nAll:["전체","All"],sheetA:["레시피","Recipe"],closeA:["닫기","Close"],
+ sel:["{n}개 선택","{n} selected"],kinds:["{n}종","{n}"],more:["{n}개 더 보기","Show {n} more"],
+ noIng:["찾는 재료가 없어요","No matching ingredient"],noIngD:["“{q}” 말고 다른 이름으로 검색해 보세요.","Try another name than “{q}”."],
+ nIng:["재료 {n}가지","{n} ingredients"],noHave:["아직 고른 재료가 없어요","You haven't picked anything yet"],noHaveD:["‘재료’ 탭에서 집에 있는 술과 음료를 골라 주세요.","Pick the bottles and mixers you have in the Bar tab."],
+ can:["지금 만들 수 있어요","Ready to make"],cups:["{n}잔","{n} drinks"],none:["아직은 없어요","Nothing yet"],noneD:["아래에서 하나만 더 있으면 되는 칵테일을 확인해 보세요.","See below for drinks that need just one more thing."],
+ unlock:["이것만 더 있으면","Get one of these"],tapAdd:["탭해서 추가","Tap to add"],near1:["하나만 더","One ingredient away"],near2:["두 개만 더","Two ingredients away"],
+ noRes:["검색 결과가 없어요","No results"],noResD:["다른 이름으로 찾아보세요.","Try a different name."],
+ miss:["{n}개 부족","Missing {n}"],ings:["재료","Ingredients"],how:["만드는 법","Method"],some:["적당량","to taste"],
+ src:["출처 TheCocktailDB","Source: TheCocktailDB"],tr:["한국어는 번역본","Korean is a translation"],var:["바마다 레시피가 조금씩 달라요 · 흔히 쓰는 버전","Recipes vary by bar · common version"],gen:["일반적인 레시피","Common recipe"],
+ ozml:["1 oz ≈ 30 ml","1 oz ≈ 30 ml"],nFav:["저장","Saved"],favA:["즐겨찾기","Save to favorites"],favT:["즐겨찾기","Favorites"],noFav:["아직 저장한 칵테일이 없어요","No favorites yet"],noFavD:["레시피를 열고 오른쪽 위 ♥를 누르면 여기에 모여요.","Open a recipe and tap ♥ at the top to save it here."]
+};
+const CK={"한국 술":"Korean","한국 바 칵테일":"Korean bar"};
+const BASIC=["Ice","Water","Sugar","Salt"];
+const SHOW=12;
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let D=[],I=[],KO={},have=new Set(),basic=true,view="have",open=new Set(),cur=null,lang="ko",unit="oz",fav=[];
+try{const s=JSON.parse(localStorage.getItem("bar.v1")||"{}");have=new Set(s.have||[]);if(s.basic===false)basic=false;if(s.view)view=s.view;if(s.lang)lang=s.lang;if(s.unit)unit=s.unit;if(Array.isArray(s.fav))fav=s.fav}catch(e){}
+const save=()=>{try{localStorage.setItem("bar.v1",JSON.stringify({have:[...have],basic,view,lang,unit,fav}))}catch(e){}};
+const EN=()=>lang==="en";
+const t=(k,v={})=>TX[k][EN()?1:0].replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+const nm=n=>EN()?n:(KO[n]||n).replace(/\(.*\)/,"").trim();
+const dn=d=>EN()?d.n:(d.k||d.n);
+const NUM="(\\d+(?:\\.\\d+)?(?:\\s+\\d+\\/\\d+)?|\\d+\\/\\d+)";
+const MRE=new RegExp(NUM+"(?:\\s*-\\s*"+NUM+")?\\s*(oz|cl|ml|shots?|jiggers?|cups?|pints?)\\b","gi");
+const num=x=>x.trim().split(/\s+/).reduce((a,p)=>a+(p.includes("/")?p.split("/")[0]/p.split("/")[1]:+p),0);
+const TOML={oz:30,cl:10,ml:1,shot:45,jigger:45,cup:240,pint:470};
+const fOz=v=>{const q=Math.round(v*4)/4,w=Math.floor(q),f=["","¼","½","¾"][Math.round((q-w)*4)];return q<.25?"¼":(w?w+(f?" "+f:""):f)};
+const fMl=v=>String(v>=20?Math.round(v/5)*5:Math.round(v));
+const KW=[[/^juice of (\S+)/i,"$1개 분량 즙"],[/\bfill( up)?( with)?\b/i,"가득"],[/\btop( up)?( with)?\b/i,"채우기"],[/\bdash(es)?\b/i,"대시"],[/\bsplash\b/i,"약간"],[/\bslices?\b/i,"조각"],[/\bwedges?\b/i,"웨지"],[/\btwist( of)?\b/i,"트위스트"],[/\bpeel\b/i,"껍질"],[/\bleaves\b/i,"잎"],[/\bsprigs?\b/i,"줄기"],[/\bcubes?\b/i,"개"],[/\bpinch\b/i,"한 꼬집"],[/\bto taste\b/i,"취향껏"],[/\bgarnish( with)?\b/i,"장식"],[/\bparts?\b/i,"파트"],[/\bdrops\b/i,"방울"],[/\bwhole\b/i,"통째"],[/\btblsp|tbsp\b/i,"큰술"],[/\btsp\b/i,"작은술"],[/\bjuice\b/i,"즙"],[/\bscoops?\b/i,"스쿱"],[/\bbottles?\b/i,"병"],[/\bon the side\b/i,"따로"]];
+const meas=q=>{if(!q)return t("some");
+ let s=q.replace(MRE,(m,a,b,u)=>{u=u.toLowerCase().replace(/s$/,"");const k=TOML[u];
+  if(unit==="ml"){if(u==="ml")return m;return fMl(num(a)*k)+(b?"–"+fMl(num(b)*k):"")+" ml"}
+  if(u==="oz")return fOz(num(a))+(b?"–"+fOz(num(b)):"")+" oz";
+  if(u==="shot"||u==="jigger"||u==="cup"||u==="pint")return m;
+  return fOz(num(a)*k/30)+(b?"–"+fOz(num(b)*k/30):"")+" oz"});
+ if(!EN())for(const[r,w]of KW)s=s.replace(r,w);
+ return s};
+const owns=n=>have.has(n)||(basic&&BASIC.includes(n));
+const missing=d=>[...new Set(d.ing.map(x=>x[0]))].filter(n=>!owns(n));
+const GL={
+ highball:{g:"M72 52h56v160H72z",top:84,ice:[[80,96],[100,120],[82,148]]},
+ rocks:{g:"M58 118h84v94H58z",top:136,ice:[[68,142],[96,150]]},
+ coupe:{g:"M44 96h112q-8 52-56 52t-56-52z",top:104,stem:[148,206]},
+ martini:{g:"M42 80h116l-58 66z",top:90,stem:[146,206]},
+ wine:{g:"M68 54h64q6 86-32 100q-38-14-32-100z",top:98,stem:[154,206]},
+ shot:{g:"M78 140h44l-4 72H82z",top:150},
+ beer:{g:"M64 66h70v146H64z",top:92,foam:1,handle:1},
+ bowl:{g:"M40 128h120q-10 72-60 72t-60-72z",top:140}
+};
+const art=d=>{const t=GL[d.gt]||GL.highball,c=d.col||"#e8a84a",id="g"+d.id;
+ return `<svg class="art" viewBox="0 34 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="b${id}" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#5a3420"/><stop offset=".55" stop-color="#2a170c"/><stop offset="1" stop-color="#120a06"/></radialGradient><linearGradient id="l${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".7"/></linearGradient><clipPath id="c${id}"><path d="${t.g}"/></clipPath><filter id="f${id}"><feGaussianBlur stdDeviation="9"/></filter></defs>
+ <rect width="200" height="300" fill="url(#b${id})"/><ellipse cx="100" cy="${t.top+50}" rx="62" ry="50" fill="${c}" opacity=".28" filter="url(#f${id})"/>
+ <g clip-path="url(#c${id})"><rect x="0" y="${t.top}" width="200" height="250" fill="url(#l${id})"/>${(t.ice||[]).map(([x,y])=>`<rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="#fff" opacity=".22" transform="rotate(${(x+y)%17-8} ${x+11} ${y+11})"/>`).join("")}${t.foam?`<rect x="0" y="${t.top-14}" width="200" height="16" fill="#fbf1dc"/>`:""}<rect x="0" y="${t.top}" width="200" height="2" fill="#fff" opacity=".35"/></g>
+ <path d="${t.g}" fill="none" stroke="#fbe8c8" stroke-opacity=".75" stroke-width="2.2" stroke-linejoin="round"/>
+ ${t.stem?`<path d="M100 ${t.stem[0]}V${t.stem[1]}M78 ${t.stem[1]}h44" stroke="#fbe8c8" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>`:""}
+ ${t.handle?`<path d="M134 96h12q10 0 10 10v50q0 10-10 10h-12" fill="none" stroke="#fbe8c8" stroke-opacity=".75" stroke-width="2.2"/>`:""}
+ <path d="M${t.g.match(/M(\d+)/)[1]*1+8} ${t.top+8}v60" stroke="#fff" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="100" cy="222" rx="54" ry="4" fill="#ffcf8a" opacity=".18"/></svg>`};
+const pic=(d,lazy)=>{if(d.x)return art(d);const[a,k]=d.s,pos=`background-position:${(k%8)*100/7}% ${Math.floor(k/8)*100/7}%`;
+ return lazy?`<i class="sp" data-sp="${a}" style="${pos}"></i>`:`<i class="sp" style="${pos};background-image:url(sp/${a}.jpg)"></i>`};
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.style.backgroundImage=`url(sp/${t.dataset.sp}.jpg)`;io.unobserve(t)}}),{rootMargin:"600px 0px"}):null;
+const lazyLoad=()=>document.querySelectorAll(".sp[data-sp]:not([data-o])").forEach(t=>{t.dataset.o=1;io?io.observe(t):t.style.backgroundImage=`url(sp/${t.dataset.sp}.jpg)`});
+const HEART='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+const card=(d,miss)=>`<button class="card" data-id="${esc(d.id)}">${pic(d,1)}${fav.includes(d.id)?`<i class="h">${HEART}</i>`:""}<div>${d.k&&!EN()?`<b class="k">${esc(d.k)}</b><u>${esc(d.n)}</u>`:`<b>${esc(d.n)}</b>`}${miss&&miss.length?`<i class="m">+ ${esc(miss.map(nm).join(", "))}</i>`:`<i>${t("nIng",{n:d.ing.length})}</i>`}</div></button>`;
+const chip=(n,label,extra="")=>`<button class="chip" data-ing="${esc(n)}" aria-pressed="${have.has(n)}">${CHECK}${esc(label)}${extra}</button>`;
+
+function renderHave(){
+  const q=$("qIng").value.trim().toLowerCase();
+  $("cats").innerHTML=CATS.map(([k,tk,te])=>{
+    let list=I.filter(x=>x.cat===k&&(!basic||!BASIC.includes(x.n)));
+    if(q)list=list.filter(x=>x.n.toLowerCase().includes(q)||x.ko.includes(q));
+    if(!list.length)return"";
+    const n=list.filter(x=>have.has(x.n)).length;
+    const full=q||open.has(k)||list.length<=SHOW+3;
+    const shown=full?list:list.slice(0,SHOW).concat(list.slice(SHOW).filter(x=>have.has(x.n)));
+    return `<div class="cat"><h2>${EN()?te:tk}<small class="${n?"n":""}">${n?t("sel",{n}):t("kinds",{n:list.length})}</small></h2><div class="chips">${shown.map(x=>chip(x.n,nm(x.n))).join("")}</div>${full?"":`<button class="more" data-more="${k}">${t("more",{n:list.length-shown.length})}</button>`}</div>`;
+  }).join("")||`<p class="empty"><b>${t("noIng")}</b>${t("noIngD",{q:esc(q)})}</p>`;
+}
+function renderMake(){
+  const rows=D.map(d=>({d,m:missing(d)}));
+  const can=rows.filter(r=>!r.m.length),near=rows.filter(r=>r.m.length===1),near2=rows.filter(r=>r.m.length===2);
+  $("sHave").textContent=have.size;$("sMake").textContent=can.length;$("sNear").textContent=near.length;
+  if(view!=="make")return;
+  const cnt={};near.forEach(r=>cnt[r.m[0]]=(cnt[r.m[0]]||0)+1);
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  $("makeOut").innerHTML=(!have.size?`<div class="empty"><b>${t("noHave")}</b>${t("noHaveD")}</div>`:"")+
+  `<div class="sec"><h2>${t("can")}</h2><span>${t("cups",{n:can.length})}</span></div>`+
+  (can.length?`<div class="grid">${can.map(r=>card(r.d)).join("")}</div>`:`<div class="empty"><b>${t("none")}</b>${t("noneD")}</div>`)+
+  (top.length?`<div class="sec"><h2>${t("unlock")}</h2><span>${t("tapAdd")}</span></div><div class="tip">${top.map(([n,c])=>chip(n,nm(n),` <em>+${c}</em>`)).join("")}</div>`:"")+
+  (near.length?`<div class="sec"><h2>${t("near1")}</h2><span>${t("cups",{n:near.length})}</span></div><div class="grid">${near.map(r=>card(r.d,r.m)).join("")}</div>`:"")+
+  (near2.length&&have.size?`<div class="sec"><h2>${t("near2")}</h2><span>${t("cups",{n:near2.length})}</span></div><div class="grid">${near2.slice(0,40).map(r=>card(r.d,r.m)).join("")}</div>`:"");
+  lazyLoad();
+}
+function renderAll(){
+  const q=$("qAll").value.trim().toLowerCase();
+  const qs=q.replace(/\s/g,"");
+  const list=q?D.filter(d=>d.n.toLowerCase().includes(q)||(d.k||"").replace(/\s/g,"").includes(qs)||(d.c||"").includes(q)||d.ing.some(x=>x[0].toLowerCase().includes(q)||(KO[x[0]]||"").includes(q))):D;
+  $("allOut").innerHTML=list.length?list.map(d=>card(d)).join(""):`<p class="empty" style="grid-column:1/-1"><b>${t("noRes")}</b>${t("noResD")}</p>`;
+  lazyLoad();
+}
+function renderFav(){
+  const list=fav.map(id=>D.find(d=>d.id===id)).filter(Boolean);
+  $("favOut").innerHTML=`<div class="sec"><h2>${t("favT")}</h2><span>${t("cups",{n:list.length})}</span></div>`+
+   (list.length?`<div class="grid">${list.map(d=>card(d,missing(d))).join("")}</div>`:`<div class="empty"><b>${t("noFav")}</b>${t("noFavD")}</div>`);
+  lazyLoad();
+}
+function show(v){
+  view=v;save();
+  for(const s of ["have","make","fav","all"])$("v-"+s).classList.toggle("on",s===v);
+  document.querySelectorAll("nav button").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  if(v==="have")renderHave();
+  if(v==="make")renderMake();
+  if(v==="fav")renderFav();
+  if(v==="all"&&!$("allOut").children.length)renderAll();
+  scrollTo({top:0});
+}
+function drawDrink(){
+  const d=D.find(x=>x.id===cur);if(!d)return;
+  const miss=missing(d),en=EN(),sub=!en&&d.k;
+  const seg=(k,opts,v)=>`<div class="seg" role="group">${opts.map(([o,l])=>`<button data-${k}="${o}" aria-pressed="${v===o}">${l}</button>`).join("")}</div>`;
+  $("scroll").innerHTML=`<div class="hero">${pic(d)}</div><div class="panel"><div class="grab"></div>
+  <div class="tags">${miss.length?`<span class="tag no">${t("miss",{n:miss.length})}</span>`:`<span class="tag ok">${t("can")}</span>`}${[en?(CK[d.c]||d.c):d.c,d.g].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+  <h1>${esc(dn(d))}</h1>${sub?`<p class="en">${esc(d.n)}</p>`:""}
+  <div class="h3"><h3>${t("ings")}</h3>${seg("unit",[["oz","oz"],["ml","ml"]],unit)}</div>
+  <ul class="ings">${d.ing.map(([n,q])=>`<li class="${owns(n)?"":"no"}"><i class="dot"></i><div><b>${esc(nm(n))}</b>${!en&&KO[n]?`<small>${esc(n)}</small>`:""}</div><span>${esc(meas(q))}</span></li>`).join("")}</ul>
+  <div class="h3"><h3>${t("how")}</h3>${seg("lang",[["ko","한국어"],["en","English"]],lang)}</div>
+  <p class="how">${esc(!en&&d.ik?d.ik:d.i)}</p>
+  <p class="note">${t("ozml")} · ${d.x?t(d.v?"var":"gen"):t("src")+(en?"":" · "+t("tr"))}</p></div>`;
+}
+function applyLang(){
+  document.documentElement.lang=lang;document.title=EN()?"My Bar Cocktails":"내 술장 칵테일";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ta)));
+  document.querySelectorAll(".top [data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  document.querySelectorAll(".top [data-unit]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.unit===unit));
+}
+function rerender(){
+  applyLang();if(!D.length)return;renderMake();if(view==="have")renderHave();if(view==="fav")renderFav();if($("allOut").children.length)renderAll();
+  if(cur){const y=$("scroll").scrollTop;drawDrink();$("scroll").scrollTop=y}
+}
+function openDrink(id){
+  cur=id;drawDrink();$("fav").setAttribute("aria-pressed",fav.includes(id));$("scroll").scrollTop=0;
+  $("sheet").classList.add("on");document.body.style.overflow="hidden";$("x").focus();
+}
+function closeDrink(){cur=null;$("sheet").classList.remove("on");document.body.style.overflow=""}
+function toggle(n){have.has(n)?have.delete(n):have.add(n);save();renderMake();if(view==="have")renderHave()}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-ing],[data-go],[data-id],[data-more],[data-lang],[data-unit],#x,#fav,#clear");
+  if(!t){if(e.target.id==="scroll"||e.target.id==="sheet")closeDrink();return}
+  if(t.dataset.lang){lang=t.dataset.lang;save();rerender()}
+  else if(t.dataset.unit){unit=t.dataset.unit;save();rerender()}
+  else if(t.dataset.ing)toggle(t.dataset.ing);
+  else if(t.dataset.go)show(t.dataset.go);
+  else if(t.dataset.id)openDrink(t.dataset.id);
+  else if(t.dataset.more){open.add(t.dataset.more);renderHave()}
+  else if(t.id==="fav"){fav=fav.includes(cur)?fav.filter(i=>i!==cur):[cur,...fav];save();t.setAttribute("aria-pressed",fav.includes(cur));
+    if(view==="fav")renderFav();else if(view==="make")renderMake();else if(view==="all")renderAll()}
+  else if(t.id==="x")closeDrink();
+  else if(t.id==="clear"){have.clear();save();renderMake();renderHave()}
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)closeDrink()});
+$("qIng").addEventListener("input",renderHave);
+$("qAll").addEventListener("input",renderAll);
+$("basic").checked=basic;
+$("basic").addEventListener("change",e=>{basic=e.target.checked;save();renderMake();renderHave()});
+
+applyLang();
+fetch("data.json").then(r=>r.json()).then(j=>{
+  D=j.drinks;I=j.ingr;I.forEach(x=>KO[x.n]=x.ko);$("cnt").textContent=D.length;
+  $("load").remove();renderMake();show(view);
+}).catch(()=>{$("load").textContent=t("loadErr")});
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
