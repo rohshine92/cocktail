@@ -7,6 +7,10 @@
 <meta name="claude:search" content="A home bar cocktail finder with about 700 cocktail recipes, including Korean soju and makgeolli drinks, with photos or glass illustrations. Tick the bottles, juices and garnishes you have, and it shows the cocktails you can make now and the ones that need just one more ingredient. Warm speakeasy look with a walnut slat wall, glowing amber shelf light, serif titles, photo cards and a recipe sheet with a Korean and English method switch.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>(function(){var P=new URLSearchParams(location.search);window.DBG=P;
+if(P.has("reset")){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}catch(e){}try{caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}catch(e){}try{localStorage.removeItem("bar.v1")}catch(e){}}
+if(P.has("lite"))document.documentElement.className+=" lite";})()</script>
+<style>.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}.lite body::before,.lite body::after{display:none!important}.lite body{background:#1a0e07}</style>
 <meta name="theme-color" content="#120a06">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -269,7 +273,7 @@ const sheet=a=>{if(IMG[a])return IMG[a];const p=new Promise(res=>{const im=new I
 const draw=el=>{const a=el.dataset.sp,k=+el.dataset.k;el.dataset.on=1;sheet(a).then(im=>{if(!im||!el.dataset.on||el.width)return;el.width=el.height=320;el.getContext("2d").drawImage(im,(k%8)*320,Math.floor(k/8)*320,320,320,0,0,320,320);el.classList.add("ld")})};
 const wipe=el=>{delete el.dataset.on;if(el.width){el.width=el.height=0;el.classList.remove("ld")}};
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?draw(e.target):wipe(e.target)),{rootMargin:"800px 0px"}):null;
-const lazyLoad=()=>document.querySelectorAll(".sp[data-sp]:not([data-o])").forEach(t=>{t.dataset.o=1;io?io.observe(t):draw(t)});
+const lazyLoad=()=>window.DBG&&DBG.has("nophoto")?0:document.querySelectorAll(".sp[data-sp]:not([data-o])").forEach(t=>{t.dataset.o=1;io?io.observe(t):draw(t)});
 const HEART='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
 const card=(d,miss)=>`<button class="card" data-id="${esc(d.id)}">${pic(d)}${fav.includes(d.id)?`<i class="h">${HEART}</i>`:""}<div>${d.k&&!EN()?`<b class="k">${esc(d.k)}</b><u>${esc(d.n)}</u>`:`<b>${esc(d.n)}</b>`}${miss&&miss.length?`<i class="m">+ ${esc(miss.map(nm).join(", "))}</i>`:`<i>${t("nIng",{n:d.ing.length})}</i>`}</div></button>`;
 const chip=(n,label,extra="")=>`<button class="chip" data-ing="${esc(n)}" aria-pressed="${have.has(n)}">${CHECK}${esc(label)}${extra}</button>`;
@@ -384,6 +388,6 @@ fetch("data.json").then(r=>r.json()).then(j=>{
 }).catch(()=>{$("load").textContent=t("loadErr")});
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator&&!DBG.has("reset")&&!DBG.has("nosw"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
