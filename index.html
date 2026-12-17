@@ -87,10 +87,9 @@ h1 span{color:var(--amber)}
 .card i.m{color:#ffb592}
 .card b.k{font:800 17px/1.2 var(--kser);letter-spacing:-.02em}
 .card u{display:block;text-decoration:none;font:600 13px/1.2 var(--serif);color:rgba(255,236,210,.6);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card,.hero{container-type:size}
 .hero{overflow:hidden}
-.sp{position:absolute;left:50%;top:50%;width:max(100cqw,100cqh);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--s2) no-repeat;background-size:800% 800%;transition:transform .5s ease}
-@media(hover:hover){.card:hover .sp{transform:translate(-50%,-50%) scale(1.05)}}
+.sp{position:absolute;left:-12.5%;top:0;width:125%;height:100%;background:var(--s2) no-repeat;background-size:800% 800%;transition:transform .5s ease}
+@media(hover:hover){.card:hover .sp{transform:scale(1.05)}}
 .card svg.art,.hero svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero svg.art{position:static}
 .panel .en{font:600 17px/1.2 var(--serif);color:var(--faint);margin:-4px 0 18px}
@@ -332,6 +331,8 @@ function drawDrink(){
   <div class="h3"><h3>${t("how")}</h3>${seg("lang",[["ko","한국어"],["en","English"]],lang)}</div>
   <p class="how">${esc(!en&&d.ik?d.ik:d.i)}</p>
   <p class="note">${t("ozml")} · ${d.x?t(d.v?"var":"gen"):t("src")+(en?"":" · "+t("tr"))}</p></div>`;
+  const h=$("scroll").querySelector(".hero"),sp=h&&h.querySelector(".sp");
+  if(sp)requestAnimationFrame(()=>{const w=h.clientWidth,ht=h.clientHeight,z=Math.max(w,ht);Object.assign(sp.style,{width:z+"px",height:z+"px",left:(w-z)/2+"px",top:(ht-z)/2+"px"})});
 }
 function applyLang(){
   document.documentElement.lang=lang;document.title=EN()?"My Bar Cocktails":"내 술장 칵테일";
