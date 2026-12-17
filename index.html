@@ -88,7 +88,8 @@ h1 span{color:var(--amber)}
 .card b.k{font:800 17px/1.2 var(--kser);letter-spacing:-.02em}
 .card u{display:block;text-decoration:none;font:600 13px/1.2 var(--serif);color:rgba(255,236,210,.6);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero{overflow:hidden}
-.sp{position:absolute;left:-12.5%;top:0;width:125%;height:100%;background:var(--s2) no-repeat;background-size:800% 800%;transition:transform .5s ease}
+.sp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--s2);opacity:0;transition:opacity .3s,transform .5s ease}
+.sp.ld{opacity:1}
 @media(hover:hover){.card:hover .sp{transform:scale(1.05)}}
 .card svg.art,.hero svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero svg.art{position:static}
@@ -261,12 +262,16 @@ const art=d=>{const t=GL[d.gt]||GL.highball,c=d.col||"#e8a84a",id="g"+d.id;
  ${t.handle?`<path d="M134 96h12q10 0 10 10v50q0 10-10 10h-12" fill="none" stroke="#fbe8c8" stroke-opacity=".75" stroke-width="2.2"/>`:""}
  <path d="M${t.g.match(/M(\d+)/)[1]*1+8} ${t.top+8}v60" stroke="#fff" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/>
  <ellipse cx="100" cy="222" rx="54" ry="4" fill="#ffcf8a" opacity=".18"/></svg>`};
-const pic=(d,lazy)=>{if(d.x)return art(d);const[a,k]=d.s,pos=`background-position:${(k%8)*100/7}% ${Math.floor(k/8)*100/7}%`;
- return lazy?`<i class="sp" data-sp="${a}" style="${pos}"></i>`:`<i class="sp" style="${pos};background-image:url(sp/${a}.jpg)"></i>`};
-const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.style.backgroundImage=`url(sp/${t.dataset.sp}.jpg)`;io.unobserve(t)}}),{rootMargin:"600px 0px"}):null;
-const lazyLoad=()=>document.querySelectorAll(".sp[data-sp]:not([data-o])").forEach(t=>{t.dataset.o=1;io?io.observe(t):t.style.backgroundImage=`url(sp/${t.dataset.sp}.jpg)`});
+const spSrc=a=>`sp/${a}.jpg`;
+const pic=d=>d.x?art(d):`<canvas class="sp" width="0" height="0" data-sp="${d.s[0]}" data-k="${d.s[1]}"></canvas>`;
+const IMG={},ORD=[];
+const sheet=a=>{if(IMG[a])return IMG[a];const p=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=spSrc(a)});IMG[a]=p;ORD.push(a);if(ORD.length>3)delete IMG[ORD.shift()];return p};
+const draw=el=>{const a=el.dataset.sp,k=+el.dataset.k;el.dataset.on=1;sheet(a).then(im=>{if(!im||!el.dataset.on||el.width)return;el.width=el.height=320;el.getContext("2d").drawImage(im,(k%8)*320,Math.floor(k/8)*320,320,320,0,0,320,320);el.classList.add("ld")})};
+const wipe=el=>{delete el.dataset.on;if(el.width){el.width=el.height=0;el.classList.remove("ld")}};
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?draw(e.target):wipe(e.target)),{rootMargin:"800px 0px"}):null;
+const lazyLoad=()=>document.querySelectorAll(".sp[data-sp]:not([data-o])").forEach(t=>{t.dataset.o=1;io?io.observe(t):draw(t)});
 const HEART='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
-const card=(d,miss)=>`<button class="card" data-id="${esc(d.id)}">${pic(d,1)}${fav.includes(d.id)?`<i class="h">${HEART}</i>`:""}<div>${d.k&&!EN()?`<b class="k">${esc(d.k)}</b><u>${esc(d.n)}</u>`:`<b>${esc(d.n)}</b>`}${miss&&miss.length?`<i class="m">+ ${esc(miss.map(nm).join(", "))}</i>`:`<i>${t("nIng",{n:d.ing.length})}</i>`}</div></button>`;
+const card=(d,miss)=>`<button class="card" data-id="${esc(d.id)}">${pic(d)}${fav.includes(d.id)?`<i class="h">${HEART}</i>`:""}<div>${d.k&&!EN()?`<b class="k">${esc(d.k)}</b><u>${esc(d.n)}</u>`:`<b>${esc(d.n)}</b>`}${miss&&miss.length?`<i class="m">+ ${esc(miss.map(nm).join(", "))}</i>`:`<i>${t("nIng",{n:d.ing.length})}</i>`}</div></button>`;
 const chip=(n,label,extra="")=>`<button class="chip" data-ing="${esc(n)}" aria-pressed="${have.has(n)}">${CHECK}${esc(label)}${extra}</button>`;
 
 function renderHave(){
@@ -331,8 +336,7 @@ function drawDrink(){
   <div class="h3"><h3>${t("how")}</h3>${seg("lang",[["ko","한국어"],["en","English"]],lang)}</div>
   <p class="how">${esc(!en&&d.ik?d.ik:d.i)}</p>
   <p class="note">${t("ozml")} · ${d.x?t(d.v?"var":"gen"):t("src")+(en?"":" · "+t("tr"))}</p></div>`;
-  const h=$("scroll").querySelector(".hero"),sp=h&&h.querySelector(".sp");
-  if(sp)requestAnimationFrame(()=>{const w=h.clientWidth,ht=h.clientHeight,z=Math.max(w,ht);Object.assign(sp.style,{width:z+"px",height:z+"px",left:(w-z)/2+"px",top:(ht-z)/2+"px"})});
+  const hs=$("scroll").querySelector(".hero .sp");if(hs){hs.dataset.o=1;draw(hs)}
 }
 function applyLang(){
   document.documentElement.lang=lang;document.title=EN()?"My Bar Cocktails":"내 술장 칵테일";
